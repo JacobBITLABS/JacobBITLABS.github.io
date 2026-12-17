@@ -51,7 +51,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "news-i-successfully-defended-my-masters-thesis-titled-object-detection-with-transformers-from-a-drone-perspective-graded-12-on-the-danish-grading-scale-ects-mark-a",
+        },{id: "post-ucloud-monitor-a-menu-bar-window-into-our-hpc-cluster",
+      
+        title: "uCloud Monitor: a menu-bar window into our HPC cluster",
+      
+      description: "Building a macOS menu-bar app for UCloud (cloud.sdu.dk) jobs — live utilization charts from a WebSocket nobody documented, a WidgetKit widget without Xcode, and auto-stop for idle GPU jobs.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/ucloud-monitor/";
+        
+      },
+    },{id: "news-i-successfully-defended-my-masters-thesis-titled-object-detection-with-transformers-from-a-drone-perspective-graded-12-on-the-danish-grading-scale-ects-mark-a",
           title: 'I successfully defended my masters thesis titled: “Object Detection with Transformers from A...',
           description: "",
           section: "News",},{id: "news-i-officially-started-as-an-industrial-phd-at-ordbogen-a-s-and-university-of-southern-denmark",
@@ -98,6 +109,11 @@ ninja.data = [{
           description: "Decoupled Torch Network-Aware Training on Interlinked Online Nodes",
           section: "Projects",handler: () => {
               window.location.href = "/projects/7_detonation/";
+            },},{id: "projects-ucloud-monitor",
+          title: 'uCloud Monitor',
+          description: "A macOS menu-bar monitor for UCloud (cloud.sdu.dk) HPC jobs — live utilization charts, a WidgetKit widget, and auto-stop for idle jobs",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_ucloud-monitor/";
             },},{
         id: 'social-email',
         title: 'email',
@@ -132,6 +148,13 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=OvoKzpEAAAAJ", "_blank");
         },
       },{
       id: 'light-theme',
