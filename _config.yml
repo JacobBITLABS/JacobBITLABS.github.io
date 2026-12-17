@@ -276,7 +276,7 @@ display_categories: ["external-services"] # these categories will be displayed o
 
 scholar:
   last_name: [Nielsen]
-  first_name: [Nielsen, J.]
+  first_name: [Jacob, J.]
 
   style: apa
   locale: en

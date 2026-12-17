@@ -27,4 +27,8 @@
 
 "IJQM":
   url: https://journals.sagepub.com/toc/ijq/current
-  color: "#417140" 
+  color: "#417140"
+
+"arXiv":
+  url: https://arxiv.org/
+  color: "#B31B1B"
