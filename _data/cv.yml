@@ -22,27 +22,26 @@
     #         - Sub-description 1.
     #         - Sub-description 2.
 
-    - title: PhD Student 
-      institution: University of Southern Denmark (SDU) 
+    - title: PhD Student
+      institution: University of Southern Denmark (SDU)
       year: 2025-
       description:
         - Industrial PhD in collaboration with Ordbogen A/S
         - Supervisors Professor Peter Schneider-Kamp, Lukas Galke & Melih Kandemir
 
     - title: M.sc Computer Science
-      institution: University of Southern Denmark (SDU) 
+      institution: University of Southern Denmark (SDU)
       year: 2024
       description:
         - Thesis Title "Object Detection with Transformers from A Drone Perspective"
         - Supervisors Professor Stefan Jänicke (Responsible)
-            
+
     - title: Bc. Computer Science
-      institution: University of Southern Denmark (SDU) 
+      institution: University of Southern Denmark (SDU)
       year: 2022
       description:
         - Thesis Title "Microservice mission management module for linear infrastructure inspection"
         - Supervisors Professor Peter Schneider-Kamp & Ph.D. Lea Matlekovic
-   
 
 - title: Experience
   type: time_table
@@ -54,14 +53,14 @@
     - title: ML/AI Engineer
       institution: Ordbogen A/S
       year: 2024-2025
-    
+
     - title: Freelance Drone Pilot
       # institution: Ordbogen A/S
       year: 2017-2018
       description: Aerial imagery capturing for clients. Risk management, radio-tower and police coordination.
 
-    - title: Worker Bilka 
-      institution: Salling Group 
+    - title: Worker Bilka
+      institution: Salling Group
       year: 2017 - 2018
       description: Responsible for shift operations, customer advising and sales in electronics department and non-food.
 
@@ -99,4 +98,3 @@
   type: list
   contents:
     - <u>Hobbies:</u> iOS app programming, Embedded devices like ESP32, running and cycling.
-

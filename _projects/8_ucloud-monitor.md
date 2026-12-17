@@ -23,7 +23,7 @@ Most of my GPU hours live on [UCloud](https://cloud.sdu.dk) — SDU's interactiv
 ## What it does
 
 - **Stocks-style popover** — job list on the left (your own runs pinned to the top with a `you` chip), big detail pane on the right with a tabbed live chart and a stat grid below. The time-left chip turns orange under one hour.
-- **An "Everything" scope** — the personal workspace plus *all* your UCloud projects fetched in parallel, combined with a user filter (all users / only me / a specific person). In a shared lab project that is the difference between eight cards and your one.
+- **An "Everything" scope** — the personal workspace plus _all_ your UCloud projects fetched in parallel, combined with a user filter (all users / only me / a specific person). In a shared lab project that is the difference between eight cards and your one.
 - **A real WidgetKit widget** ("UCloud jobs", small/medium/large) — a glanceable of your jobs styled after the stock Notification-Centre widgets, with a live plot, colored-dot rows and a hero number. Click the star on any job row (yours or a colleague's) and that job becomes the widget job, with its own live telemetry stream. The chart pills inside the widget are tappable and each size remembers its own chart.
 - **Auto-stop for idle jobs** — two independent rules, one for GPU machines and one for CPU machines. A job counts as idle while it stays below 5 % of its allocated cores (the GPU must be quiet too); when the timer runs out the job is stopped through the API and the allocation is released.
 - **Finish notifications** — native macOS banners when one of your jobs succeeds, fails or expires.
@@ -44,7 +44,7 @@ Most of my GPU hours live on [UCloud](https://cloud.sdu.dk) — SDU's interactiv
 
 ## How the charts are possible at all
 
-The interesting bit: the utilization data does **not** come from the obvious API. `jobs.retrieveUtilization` — the endpoint you would expect the charts to come from — simply does not exist on the production cloud.sdu.dk deployment (it returns 404). The way the web app gets its numbers is the `jobs.follow` WebSocket: log entries on the `ui`/`data` channels carry small *widget packets* (the same format the frontend's `StreamProcessor.ts` parses), and `utilization-data` rows feed the plots, at roughly 0.3 s cadence.
+The interesting bit: the utilization data does **not** come from the obvious API. `jobs.retrieveUtilization` — the endpoint you would expect the charts to come from — simply does not exist on the production cloud.sdu.dk deployment (it returns 404). The way the web app gets its numbers is the `jobs.follow` WebSocket: log entries on the `ui`/`data` channels carry small _widget packets_ (the same format the frontend's `StreamProcessor.ts` parses), and `utilization-data` rows feed the plots, at roughly 0.3 s cadence.
 
 `Sources/VizStream.swift` is a Swift port of exactly that client — subscribe frame, packet parser, tab ordering and all — so the menu-bar app shows precisely what the web app shows. The same stream also powers idle detection for the auto-stop rules: a second follow stream rotates across your own running jobs so idle detection works on production even without the utilization endpoint. Everything is built on the platform's own mechanisms — the CLI's refresh-token flow (`POST /auth/refresh`), the `Project`-scoped `jobs.browse` — and first-run sign-in goes through a bundled UCloud CLI build with the `connect --web` flow from Peter Schneider-Kamp's `cli-web-login` branch.
 

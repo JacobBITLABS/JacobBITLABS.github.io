@@ -10,7 +10,7 @@ related_publications: false
 
 [UCloud](https://cloud.sdu.dk), SDU's interactive HPC platform, is my daily driver for running GPU based experiments. However, I kept losing my jobs in my browser tabs, which started to be increasingly inconvenient, making it a small irritation when monitoring GPU utilization and time left on the current job(s).
 
-So I built [uCloud Monitor](https://github.com/schneiderkamplab/ucloud-monitor): a little menu-bar app for the Mac that shows every active job across my personal workspace *and* all my projects, with the same live utilization charts the UCloud web app draws — CPU, memory, network, GPU utilization, GPU memory — plus a real WidgetKit widget, finish notifications, and automatic stopping of idle jobs.
+So I built [uCloud Monitor](https://github.com/schneiderkamplab/ucloud-monitor): a little menu-bar app for the Mac that shows every active job across my personal workspace _and_ all my projects, with the same live utilization charts the UCloud web app draws — CPU, memory, network, GPU utilization, GPU memory — plus a real WidgetKit widget, finish notifications, and automatic stopping of idle jobs.
 
 <div class="row justify-content-sm-center">
     <div class="col-sm-10 mt-3 mt-md-0">
@@ -22,13 +22,14 @@ So I built [uCloud Monitor](https://github.com/schneiderkamplab/ucloud-monitor):
 </div>
 
 ## The charts were hiding in a WebSocket
+
 The first prototype polled the obvious API and stayed disappointingly empty: `jobs.retrieveUtilization`, the endpoint you would expect the charts to come from, simply does not exist on the production cloud.sdu.dk deployment — it returns a 404. That could have been the end of the story.
 
 Instead, the answer was already on screen. The utilization charts in the UCloud web app do not come from that endpoint at all — they arrive over the `jobs.follow` WebSocket, where log entries on the `ui` and `data` channels carry small widget packets (the format the frontend's `StreamProcessor.ts` parses), roughly every 0.3 seconds. So the Swift app now does exactly what the web browser does: subscribes to the job's stream, parses the same packets, and plots the same numbers. No SSH, no scraping, no backend changes — it is the platform's own mechanism, which also means the charts keep working wherever the platform works.
 
 ## The widget was its own small adventure
 
-The WidgetKit part ("UCloud jobs", small/medium/large) is built without Xcode — plain `swiftc` through a build script — and getting macOS to actually *register* the extension took some archaeology. Three things had to be true at once: the extension binary must be linked with the `_NSExtensionMain` entry point (without it, `WidgetBundle.main()` returns and the process dies silently), it must be sandboxed, and chronod only caches widget descriptors for Apple-issued signatures. And since a sandboxed extension can share no file with its host without a provisioning profile, the menu-bar app publishes the snapshot to a tiny loopback HTTP server that the widget fetches from. It works: star any job in the popover and that job's live telemetry becomes the widget's, its chart pills are tappable, and each size remembers its own chart.
+The WidgetKit part ("UCloud jobs", small/medium/large) is built without Xcode — plain `swiftc` through a build script — and getting macOS to actually _register_ the extension took some archaeology. Three things had to be true at once: the extension binary must be linked with the `_NSExtensionMain` entry point (without it, `WidgetBundle.main()` returns and the process dies silently), it must be sandboxed, and chronod only caches widget descriptors for Apple-issued signatures. And since a sandboxed extension can share no file with its host without a provisioning profile, the menu-bar app publishes the snapshot to a tiny loopback HTTP server that the widget fetches from. It works: star any job in the popover and that job's live telemetry becomes the widget's, its chart pills are tappable, and each size remembers its own chart.
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">

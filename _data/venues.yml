@@ -17,13 +17,13 @@
 "ICAART":
   color: "#622757"
 
-"ACL":   
+"ACL":
   url: https://www.aclweb.org/portal/
   color: "#FF0000"
 
 "AAAI":
   url: https://aaai.org/
-  color: "#1F4E79" 
+  color: "#1F4E79"
 
 "IJQM":
   url: https://journals.sagepub.com/toc/ijq/current

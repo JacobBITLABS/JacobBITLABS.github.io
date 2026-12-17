@@ -1,8 +1,8 @@
 ---
 layout: page
 title: DeToNATION
-description: Decoupled Torch Network-Aware Training on Interlinked Online Nodes 
-img: 
+description: Decoupled Torch Network-Aware Training on Interlinked Online Nodes
+img:
 redirect: https://github.com/schneiderkamplab/DeToNATION
 importance: 2
 category: work
